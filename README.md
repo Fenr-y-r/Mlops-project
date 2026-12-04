@@ -24,6 +24,8 @@ End-to-end MLOps pipeline for real-time customer churn scoring and automated ale
 ## Features
 
 Durability: crashed pods are auto restarted
+
+
 Elasticialy: resources can be configured to automatically provision in case of increased demand
 
 
