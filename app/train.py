@@ -20,13 +20,13 @@ load_dotenv()
 
 Base_dir=Path(__file__).resolve().parent
 Data_path = Base_dir / "data" / "dataset.csv"
-Model_name="Employee-churn"
+Model_name=os.getenv("MODEL_NAME", "Employee-churn")
 def parse_args():
     parser=argparse.ArgumentParser()
     parser.add_argument("--n-estimators", type=int,default=150)
     parser.add_argument("--max-depth", type=int,default=8)
-    parser.add_argument("--experiment",type=str,default="telco-churn-rf")
-    parser.add_argument("promote",action="store_true")
+    parser.add_argument("--experiment",type=str,default=os.getenv("MLFLOW_EXPERIMENT", "telco-churn-rf"))
+    parser.add_argument("--promote",action="store_true")
     return parser.parse_args()
 
 def main():
@@ -44,8 +44,6 @@ def main():
     preprocessor= ColumnTransformer(transformers=[("num",StandardScaler(),NUMERIC_COLS),("cat",OneHotEncoder(handle_unknown="ignore"),CATEGORICAL_COLS)])
     pipeline = Pipeline(
         steps=[
-            (
-
                     ("preprocessor",preprocessor),
                     ("classifier",RandomForestClassifier(
                         n_estimators=args.n_estimators,
@@ -53,7 +51,6 @@ def main():
                         class_weight="balanced",
                         random_state=42
                         )
-                    )
             )
             ]
     )
@@ -86,7 +83,9 @@ def main():
             name="model",
             signature=signature,
             input_example=x_train.head(2),
-            registered_model_name=Model_name,)
+            registered_model_name=Model_name,
+            skops_trusted_types=["sklearn.tree._tree.Tree"],
+            )
         print(f"logged version: {model_info.registered_model_version} | Metrics : {metrics}")
         
         if args.promote:

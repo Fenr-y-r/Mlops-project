@@ -1,2 +1,6 @@
 .venv/
 .env
+**.sh
+mlruns/
+log.txt
+log.txt
