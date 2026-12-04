@@ -20,7 +20,7 @@ load_dotenv()
 
 Base_dir=Path(__file__).resolve().parent
 Data_path = Base_dir / "data" / "dataset.csv"
-Model_name="Emp-churn"
+Model_name="Employee-churn"
 def parse_args():
     parser=argparse.ArgumentParser()
     parser.add_argument("--n-estimators", type=int,default=150)
